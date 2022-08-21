@@ -1,1 +1,0 @@
-In this section you will find information about the Introspection API. 
