@@ -1,6 +1,6 @@
 Welcome to the Introspecition-Social-Network-API wiki!
 
-### User Routes
+## User Routes
 **WHERE ```{{apiURL}}``` is your root API URL.** </br>
 
 ### Retrieve Existing Users Endpoint
@@ -149,12 +149,49 @@ curl --location --request DELETE 'localhost:3001/api/users/someUserID'
 }
 ```
 
-### Add Friend to User Record
-
-### Delete Friend from User Record
-
 If your request includes an invalid ```userId```, you will see an error message indicating that the user does not exist. 
 
-### Thought Routes
+### Add Friend to User Record
+```POST {{apiURL}}/api/users/:userId/friends/:friendId``` </br>
+
+This ```POST``` route allows you to add a friend to an existing user record. This route takes two parameters, the ```userId``` of the user record that we will be updating and the ```friendId``` of the "friend" that will be added to the users "friends" array. 
+
+**Sample Request:**
+
+```
+curl --location --request DELETE 'localhost:3001/api/users/someUserId/friends/someFriendId'
+```
+
+**Sample Response:**
+
+```
+{
+    "Message": "User friend list has been updated successfully."
+}
+```
+
+If we are not able to locate a user with the entered ```userId``` you will get an error indicating that the user does not exist. 
+
+### Delete Friend from User Record
+```DELETE {{apiURL}}/api/users/:userId/friends/:friendId``` </br>
+
+The ```DELETE``` route, allows you to remove a friend from a specific user's friends list. This route, requires that you supply a ```userId``` to identify the user whose record we will be looking at and the ```friendId``` of the user that will be removed from the user's friend's list. 
+
+**Sample Request:**
+
+```
+curl --location --request DELETE 'localhost:3001/api/users/someUserId/friends/someFriendId'
+```
+**Sample Response:**
+
+```
+{
+    "Message": "Friend removed from user's friend list."
+}
+```
+
+If the user ID does not exist, we will issue an error indicating that the user record could not be found. 
+
+## Thought Routes
 **WHERE {{apiURL}} is your root API URL.**
 ```Base URL: {{apiURL}}/api/thoughts```
