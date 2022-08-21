@@ -258,7 +258,206 @@ This ```GET``` route allows us to retrieve the data associated to a single thoug
 **Sample Request:**
 
 ```
-
+curl --location --request GET 'localhost:3001/api/thoughts/someThoughtID'
 ```
 
 **Sample Response:**
+
+```
+{
+    "_id": "630298946135bedc6bf22946",
+    "thoughtText": "It's disappointing to think that human babies stay small for many annoying years, but pets go through their cute and small phase in less than a year.",
+    "username": "testUser1",
+    "createdAt": "2022-08-21T20:41:56.169Z",
+    "reactions": [
+        {
+            "reactionBody": "🤯",
+            "username": "testUser1",
+            "_id": "630298946135bedc6bf22973",
+            "reactionId": "630298946135bedc6bf22974",
+            "createdAt": "2022-08-21T20:41:56.373Z"
+        }
+    ],
+    "reactionCount": 1,
+    "id": "630298946135bedc6bf22946"
+}
+```
+
+If we are not able to locate a thought that matches the ID in your request, we will return an error. 
+
+***
+
+### Create a Thought
+
+```POST {{apiURL}}/api/thoughts/``` </br>
+
+This ```POST``` route allows you to create a user thought in our database. When making this request you need to suppled the ```thoughtText``` of your thought and a ```username``` so that we can associate the thought to a user. 
+
+**Sample Request:**
+
+```
+curl --location --request POST 'localhost:3001/api/thoughts/' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "thoughtText": "Add your thought text here",
+    "username": "someUsername"
+}'
+```
+
+**Sample Response:**
+
+```
+{
+    "thoughtText": "Add your thought text here",
+    "username": "someUsername",
+    "_id": "630299f8ab4ec1438244b1cf",
+    "createdAt": "2022-08-21T20:47:52.529Z",
+    "reactions": [],
+    "__v": 0,
+    "reactionCount": 0,
+    "id": "630299f8ab4ec1438244b1cf"
+}
+```
+
+If you don't include the necessary information in this request we will issue an erroring requesting that you add the necessary information. 
+
+***
+
+### Update an Existing User Thought
+
+```PUT {{apiURL}}/api/thoughts/:thoughtId``` </br>
+
+This ```PUT``` route allows you to update the information of an existing thought. To update this information you will need to make a query that includes a ```thoughtId``` and the data that needs to be updated. 
+
+**Sample Request:**
+
+```
+curl --location --request PUT 'localhost:3001/api/thoughts/someThoughtID' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "thoughtText": "This thought has been updated through Postman",
+    "username": "testUser1"
+}'
+```
+
+**Sample Response:**
+
+```
+{
+    "_id": "630298946135bedc6bf22946",
+    "thoughtText": "This thought has been updated through Postman",
+    "username": "testUser1",
+    "createdAt": "2022-08-21T20:41:56.169Z",
+    "reactions": [
+        {
+            "reactionBody": "🤯",
+            "username": "testUser1",
+            "_id": "630298946135bedc6bf22973",
+            "reactionId": "630298946135bedc6bf22974",
+            "createdAt": "2022-08-21T20:41:56.373Z"
+        }
+    ],
+    "reactionCount": 1,
+    "id": "630298946135bedc6bf22946"
+}
+```
+
+If we are not able to find an existing thought that matches the provided thought ID, we will issue an error message as part of our response. 
+
+*** 
+
+### Delete Existing Thought
+
+```DELETE {{apiURL}}/api/thoughts/:thoughtId``` </br>
+
+This ```DELETE``` route, will allow you to delete an existing thought associated to the thought ID in your query. 
+
+**Sample Request:**
+```
+curl --location --request DELETE 'localhost:3001/api/thoughts/someThoughtID'
+```
+
+**Sample Response:**
+
+```
+{
+    "message": "Thought deleted successfully"
+}
+```
+
+If we are not able to locate a thought associated to the ID in the request, we will return an error message indicating that you need to enter a valid ID. 
+
+***
+
+### Add a Reaction to an Existing Thought
+
+```POST {{apiURL}}/api/thoughts/:thoughtId/reactions/``` </br>
+
+This ```POST``` route, allows you to add a reaction to an existing thought. To add a reaction you need to provide a valid thought ID that can be used to insert the reaction into an existing thought. Your request body generates a new entry on the "reactions" array of the thought object. 
+
+**Sample Request:**
+
+```
+curl --location --request POST 'localhost:3001/api/thoughts/someThoughtId/reactions' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "reactionBody": "OMG this reaction was created through Postman",
+    "username": "postmanUser"
+}'
+```
+
+**Sample Response:**
+
+```
+{
+    "_id": "630298946135bedc6bf22947",
+    "thoughtText": "Vampires dress really well for not seeing themselves in the mirror.",
+    "username": "testUser1",
+    "createdAt": "2022-08-21T20:41:56.169Z",
+    "reactions": [
+        {
+            "reactionBody": "OMG this reaction was created through Postman",
+            "username": "postmanUser",
+            "_id": "63029d1dab4ec1438244b1d5",
+            "reactionId": "63029d1dab4ec1438244b1d6",
+            "createdAt": "2022-08-21T21:01:17.986Z"
+        }
+    ],
+    "reactionCount": 1,
+    "id": "630298946135bedc6bf22947"
+}
+```
+
+If a thought does not exist, we will return an error indicating that you need to provide a valid thought ID. 
+
+***
+
+### Delete an Existing Reaction from an Existing Thought
+
+```DELETE {{apiURL}}/api/thoughts/:thoughtId/reactions/:reactionId``` </br>
+
+This ```DELETE``` route allows you to delete an existing reaction that has been associated to a thought. To delete the reaction, you need to supply a valid ```reactionId``` and a valid ```thoughtId```. The thought ID is used to locate the thought object that contains the reaction and the reaction ID is used to remove the specific reaction object from the thought object. 
+
+**Sample Request:**
+
+```
+curl --location --request DELETE 'localhost:3001/api/thoughts/someThoughtId/reactions/someReactionId'
+```
+
+**Sample Response:**
+
+```
+{
+    "_id": "630298946135bedc6bf22947",
+    "thoughtText": "Vampires dress really well for not seeing themselves in the mirror.",
+    "username": "testUser1",
+    "createdAt": "2022-08-21T20:41:56.169Z",
+    "reactions": [],
+    "reactionCount": 0,
+    "id": "630298946135bedc6bf22947"
+}
+```
+
+If we are not able to locate the thought, we will return an error message. 
+
+***
