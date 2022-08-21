@@ -1,1 +1,1 @@
-Welcome to the Introspecition-Social-Network-API wiki!
+In this section you will find information about the Introspection API. 
