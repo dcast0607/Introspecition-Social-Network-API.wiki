@@ -1,7 +1,11 @@
 Welcome to the Introspecition-Social-Network-API wiki!
 
+***
+
 ## User Routes
 **WHERE ```{{apiURL}}``` is your root API URL.** </br>
+
+***
 
 ### Retrieve Existing Users Endpoint
 ```GET {{apiURL}}/api/users/``` </br>
@@ -30,6 +34,7 @@ curl --location --request GET 'localhost:3001/api/users/'
     "id": "6301b3772f448f8c81a9236d"
 }
 ```
+***
 
 ### Retrieve a Single User Record
 ```GET {{apiURL}}/api/users/:userId``` </br>
@@ -63,6 +68,8 @@ curl --location --request GET 'localhost:3001/api/users/:userId'
 
 If an invalid ```userId``` is sent in your request you will see a 500 error code and a message indicating that we could not find the user.
 
+***
+
 ### Create a New User Record
 ```POST {{apiURL}}/api/users/``` </br>
 
@@ -94,6 +101,8 @@ curl --location --request POST 'localhost:3001/api/users/' \
 ```
 
 The API request validates the request to make sure that you include a ```username``` and ```email``` in the request body. If the user already exists we will also return an error message. 
+
+***
 
 ### Update an Existing User Record
 ```PUT {{apiURL}}/api/users/:userId``` </br>
@@ -130,6 +139,8 @@ curl --location --request PUT 'localhost:3001/api/users/userId' \
 
 If you send an invalid ```userId``` in your request you will get an error message indicating that there is no user with that user ID. If your put request does not include any new user information, the user record is not updated.
 
+***
+
 ### Delete an Existing User Record
 ```DELETE {{apiURL}}/api/users/:userId``` </br>
 
@@ -150,6 +161,8 @@ curl --location --request DELETE 'localhost:3001/api/users/someUserID'
 ```
 
 If your request includes an invalid ```userId```, you will see an error message indicating that the user does not exist. 
+
+***
 
 ### Add Friend to User Record
 ```POST {{apiURL}}/api/users/:userId/friends/:friendId``` </br>
@@ -172,6 +185,8 @@ curl --location --request DELETE 'localhost:3001/api/users/someUserId/friends/so
 
 If we are not able to locate a user with the entered ```userId``` you will get an error indicating that the user does not exist. 
 
+***
+
 ### Delete Friend from User Record
 ```DELETE {{apiURL}}/api/users/:userId/friends/:friendId``` </br>
 
@@ -192,6 +207,58 @@ curl --location --request DELETE 'localhost:3001/api/users/someUserId/friends/so
 
 If the user ID does not exist, we will issue an error indicating that the user record could not be found. 
 
+***
+
 ## Thought Routes
 **WHERE {{apiURL}} is your root API URL.**
 ```Base URL: {{apiURL}}/api/thoughts```
+
+***
+
+### Get All User Thoughts
+```GET {{apiURL}}/api/thoughts/``` </br>
+
+This ```GET``` route retrieves all of the user thoughts that are stored in our database. 
+
+**Sample Request:**
+
+```
+curl --location --request GET 'localhost:3001/api/thoughts/' 
+```
+
+**Sample Response:**
+
+```
+{
+    "thoughts": [
+        {
+            "_id": "63028b19ae5160444485bc05",
+            "thoughtText": "Dozens of strangers have photographed your front door.",
+            "username": "testUser1",
+            "createdAt": "2022-08-21T19:44:25.957Z",
+            "reactions": [
+                {
+                    "reactionBody": "🤣",
+                    "username": "testUser1",
+                    "_id": "63028b19ae5160444485bc32",
+                    "reactionId": "63028b19ae5160444485bc33",
+                    "createdAt": "2022-08-21T19:44:25.984Z"
+                }
+            ],
+            "reactionCount": 1,
+            "id": "63028b19ae5160444485bc05"
+        },
+```
+
+### Retrieve a Single User Thought
+```GET {{apiURL}}/api/thoughts/:thoughtId``` </br>
+
+This ```GET``` route allows us to retrieve the data associated to a single thought by it's associated ID. 
+
+**Sample Request:**
+
+```
+
+```
+
+**Sample Response:**
